@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Документы — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('public.index') }}">Главная</a></li>
+            <li class="breadcrumb-item active">Документы</li>
+        </ol>
+    </nav>
+
+    <h1 class="mb-4"><i class="bi bi-folder2-open text-success"></i> Документы</h1>
+
+    <div class="row">
+        <!-- Меню категорий -->
+        <div class="col-lg-3 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h6 class="mb-0"><i class="bi bi-tags"></i> Категории</h6>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('public.documents') }}" 
+                       class="list-group-item list-group-item-action {% if not selected_category %}active{% endif %}">
+                        <i class="bi bi-folder"></i> Все документы
+                    </a>
+                    {% for cat in categories %}
+                    <a href="{{ url_for('public.documents', category=cat.id) }}"
+                       class="list-group-item list-group-item-action {% if selected_category and selected_category.id == cat.id %}active{% endif %}">
+                        <i class="bi bi-tag"></i> {{ cat.name }}
+                        <span class="badge bg-secondary float-end">{{ cat.documents.filter_by(is_active=True).count() }}</span>
+                    </a>
+                    {% for sub in cat.children %}
+                    <a href="{{ url_for('public.documents', category=sub.id) }}"
+                       class="list-group-item list-group-item-action ps-5 {% if selected_category and selected_category.id == sub.id %}active{% endif %}">
+                        <i class="bi bi-tag"></i> {{ sub.name }}
+                    </a>
+                    {% endfor %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Список документов -->
+        <div class="col-lg-9">
+            {% if selected_category %}
+            <div class="alert alert-info">
+                <i class="bi bi-folder2-open"></i> <strong>{{ selected_category.name }}</strong>
+                — найдено документов: {{ documents.total }}
+            </div>
+            {% endif %}
+
+            {% if documents.items %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Название документа</th>
+                            <th class="d-none d-md-table-cell">Дата</th>
+                            <th class="d-none d-md-table-cell">Размер</th>
+                            <th class="text-center">Скачать</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for doc in documents.items %}
+                        <tr>
+                            <td>
+                                <i class="bi bi-file-earmark-pdf text-danger"></i>
+                                {{ doc.title }}
+                            </td>
+                            <td class="d-none d-md-table-cell text-muted small">
+                                {{ doc.created_at.strftime('%d.%m.%Y') }}
+                            </td>
+                            <td class="d-none d-md-table-cell text-muted small">
+                                {% if doc.file_size > 0 %}
+                                    {{ '%0.1f'|format(doc.file_size / 1024) }} КБ
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                <a href="{{ url_for('public.download_document', doc_id=doc.id) }}" 
+                                   class="btn btn-sm btn-outline-primary" title="Скачать">
+                                    <i class="bi bi-download"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Пагинация -->
+            {% if documents.pages > 1 %}
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if documents.has_prev %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('public.documents', page=documents.prev_num, category=selected_category.id if selected_category) }}">&laquo;</a>
+                    </li>
+                    {% endif %}
+                    {% for p in documents.iter_pages() %}
+                    <li class="page-item {% if p == documents.page %}active{% endif %}">
+                        <a class="page-link" href="{{ url_for('public.documents', page=p, category=selected_category.id if selected_category) }}">{{ p }}</a>
+                    </li>
+                    {% endfor %}
+                    {% if documents.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('public.documents', page=documents.next_num, category=selected_category.id if selected_category) }}">&raquo;</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+
+            {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-folder-x display-1 text-muted"></i>
+                <p class="text-muted mt-3">В данной категории пока нет документов</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

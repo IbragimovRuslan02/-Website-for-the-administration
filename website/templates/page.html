@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('public.index') }}">Главная</a></li>
+            <li class="breadcrumb-item active">{{ page.title }}</li>
+        </ol>
+    </nav>
+    <div class="row">
+        <div class="col-lg-9">
+            <h1 class="mb-4">{{ page.title }}</h1>
+            <div class="page-content">
+                {{ page.content|safe }}
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="card bg-light mb-3">
+                <div class="card-body">
+                    <h6 class="card-title"><i class="bi bi-list"></i> Разделы</h6>
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-2"><a href="{{ url_for('public.about') }}" class="text-decoration-none">О поселении</a></li>
+                        <li class="mb-2"><a href="{{ url_for('public.administration') }}" class="text-decoration-none">Администрация</a></li>
+                        <li class="mb-2"><a href="{{ url_for('public.documents') }}" class="text-decoration-none">Документы</a></li>
+                        <li class="mb-2"><a href="{{ url_for('public.news') }}" class="text-decoration-none">Новости</a></li>
+                        <li class="mb-2"><a href="{{ url_for('public.feedback') }}" class="text-decoration-none">Обращения граждан</a></li>
+                        <li class="mb-2"><a href="{{ url_for('public.services') }}" class="text-decoration-none">Муниципальные услуги</a></li>
+                        <li class="mb-2"><a href="{{ url_for('public.contacts') }}" class="text-decoration-none">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h6 class="card-title"><i class="bi bi-telephone"></i> Контакты</h6>
+                    <p class="small mb-1">{{ site_phone }}</p>
+                    <p class="small mb-0">{{ site_email }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

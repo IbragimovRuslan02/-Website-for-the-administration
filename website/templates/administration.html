@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Администрация — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('public.index') }}">Главная</a></li>
+            <li class="breadcrumb-item active">Администрация</li>
+        </ol>
+    </nav>
+
+    <h1 class="mb-4"><i class="bi bi-building text-primary"></i> Администрация</h1>
+
+    {% if page %}
+    <div class="mb-4">{{ page.content|safe }}</div>
+    {% endif %}
+
+    <h2 class="h4 mb-3"><i class="bi bi-people"></i> Сотрудники</h2>
+    <div class="row g-4">
+        {% for emp in employees %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm employee-card">
+                <div class="card-body text-center">
+                    {% if emp.photo %}
+                    <img src="{{ url_for('admin.uploaded_image', filename=emp.photo) }}" 
+                         alt="{{ emp.full_name }}" class="rounded-circle mb-3" 
+                         style="width:100px;height:100px;object-fit:cover;">
+                    {% else %}
+                    <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width:100px;height:100px;font-size:36px;">
+                        {{ emp.full_name[0] }}{{ emp.full_name.split()[-1][0] if emp.full_name.split()|length > 1 else '' }}
+                    </div>
+                    {% endif %}
+                    <h5 class="card-title mb-1">{{ emp.full_name }}</h5>
+                    <p class="text-primary small fw-bold mb-2">{{ emp.position }}</p>
+                    {% if emp.phone %}
+                    <p class="small text-muted mb-1"><i class="bi bi-telephone"></i> {{ emp.phone }}</p>
+                    {% endif %}
+                    {% if emp.reception_hours %}
+                    <p class="small text-muted mb-0"><i class="bi bi-clock"></i> {{ emp.reception_hours }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card bg-light mt-4">
+        <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-clock"></i> Режим работы Администрации</h5>
+            <table class="table table-sm mb-0">
+                <tr><td>Понедельник — Пятница</td><td>8:00 — 17:00</td></tr>
+                <tr><td>Перерыв</td><td>12:00 — 13:00</td></tr>
+                <tr><td>Суббота, Воскресенье</td><td>Выходной</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

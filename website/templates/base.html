@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Официальный сайт Администрации сельского поселения Дубовый Умёт Волжского района Самарской области">
+    <meta name="keywords" content="Дубовый Умёт, администрация, сельское поселение, муниципальные услуги">
+    <title>{% block title %}{{ site_name }}{% endblock %}</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+
+    {% block extra_css %}{% endblock %}
+
+    <style id="vi-styles"></style>
+</head>
+<body id="page-top">
+
+<!-- ═══════ Верхняя полоса (телефон + версия для слабовидящих) ═══════ -->
+<div class="top-bar bg-dark text-white py-1">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap">
+        <div class="d-flex align-items-center gap-3">
+            <span><i class="bi bi-telephone"></i> {{ site_phone }}</span>
+            <span class="d-none d-md-inline"><i class="bi bi-envelope"></i> {{ site_email }}</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-outline-light" id="vi-toggle" title="Версия для слабовидящих">
+                <i class="bi bi-eye"></i> <span class="d-none d-md-inline">Версия для слабовидящих</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════ Шапка сайта ═══════ -->
+<header class="site-header py-3 bg-white shadow-sm">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <div class="d-flex align-items-center">
+                    <div class="header-logo me-3">
+                        <div class="logo-circle bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width:60px;height:60px;font-size:24px;font-weight:bold;">
+                            ДУ
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="h5 mb-0 text-primary fw-bold">Администрация сельского поселения</h1>
+                        <p class="mb-0 text-muted small">Дубовый Умёт &bull; Волжский район &bull; Самарская область</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 text-md-end mt-2 mt-md-0">
+                <a href="{{ url_for('public.feedback') }}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-chat-dots"></i> Обратиться в Администрацию
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ═══════ Навигация ═══════ -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link {% if active_menu == 'home' %}active{% endif %}" href="{{ url_for('public.index') }}">
+                        <i class="bi bi-house-door"></i> Главная
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_menu == 'about' %}active{% endif %}" href="{{ url_for('public.about') }}">О поселении</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_menu == 'administration' %}active{% endif %}" href="{{ url_for('public.administration') }}">Администрация</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_menu == 'documents' %}active{% endif %}" href="{{ url_for('public.documents') }}">Документы</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_menu == 'news' %}active{% endif %}" href="{{ url_for('public.news') }}">Новости</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_menu == 'feedback' %}active{% endif %}" href="{{ url_for('public.feedback') }}">Обращения граждан</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_menu == 'services' %}active{% endif %}" href="{{ url_for('public.services') }}">Услуги</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_menu == 'contacts' %}active{% endif %}" href="{{ url_for('public.contacts') }}">Контакты</a>
+                </li>
+            </ul>
+            <form class="d-flex" action="{{ url_for('public.search') }}" method="get">
+                <input class="form-control form-control-sm me-2" type="search" name="q"
+                       placeholder="Поиск по сайту..." value="{{ query|default('') }}" aria-label="Поиск">
+                <button class="btn btn-outline-light btn-sm" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!-- ═══════ Панель версии для слабовидящих ═══════ -->
+<div class="vi-panel bg-light border-bottom py-2 d-none" id="viPanel">
+    <div class="container d-flex align-items-center gap-3 flex-wrap">
+        <span class="fw-bold"><i class="bi bi-eye"></i> Версия для слабовидящих:</span>
+        <div class="btn-group btn-group-sm">
+            <button class="btn btn-outline-secondary vi-font" data-size="normal">A</button>
+            <button class="btn btn-outline-secondary vi-font" data-size="large">A+</button>
+            <button class="btn btn-outline-secondary vi-font" data-size="xlarge">A++</button>
+        </div>
+        <div class="btn-group btn-group-sm">
+            <button class="btn btn-outline-secondary vi-color" data-color="default">Стандартная</button>
+            <button class="btn btn-outline-secondary vi-color" data-color="contrast">Чёрно-белая</button>
+            <button class="btn btn-outline-secondary vi-color" data-color="dark">Тёмная</button>
+        </div>
+        <button class="btn btn-outline-secondary btn-sm" id="vi-images-toggle">
+            <i class="bi bi-image"></i> Изображения: вкл
+        </button>
+        <button class="btn btn-outline-danger btn-sm ms-auto" id="vi-close">Обычная версия</button>
+    </div>
+</div>
+
+<!-- ═══════ Сообщения (Flash) ═══════ -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="container mt-3">
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<!-- ═══════ Основной контент ═══════ -->
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ═══════ Подвал ═══════ -->
+<footer class="site-footer bg-dark text-white pt-4 pb-3 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-3">
+                <h5 class="text-warning mb-3">
+                    <i class="bi bi-building"></i> Администрация с.п. Дубовый Умёт
+                </h5>
+                <p class="small">
+                    {{ site_address }}<br>
+                    Телефон: {{ site_phone }}<br>
+                    E-mail: {{ site_email }}
+                </p>
+            </div>
+            <div class="col-lg-4 mb-3">
+                <h6 class="text-warning mb-3">Разделы сайта</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="{{ url_for('public.about') }}" class="text-white-50 text-decoration-none">О поселении</a></li>
+                    <li><a href="{{ url_for('public.administration') }}" class="text-white-50 text-decoration-none">Администрация</a></li>
+                    <li><a href="{{ url_for('public.documents') }}" class="text-white-50 text-decoration-none">Документы</a></li>
+                    <li><a href="{{ url_for('public.news') }}" class="text-white-50 text-decoration-none">Новости</a></li>
+                    <li><a href="{{ url_for('public.feedback') }}" class="text-white-50 text-decoration-none">Обращения граждан</a></li>
+                    <li><a href="{{ url_for('public.services') }}" class="text-white-50 text-decoration-none">Муниципальные услуги</a></li>
+                    <li><a href="{{ url_for('public.contacts') }}" class="text-white-50 text-decoration-none">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 mb-3">
+                <h6 class="text-warning mb-3">Полезные ссылки</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="https://gosuslugi.ru" target="_blank" class="text-white-50 text-decoration-none">Портал Госуслуг</a></li>
+                    <li><a href="https://samara.gov.ru" target="_blank" class="text-white-50 text-decoration-none">Правительство Самарской области</a></li>
+                    <li><a href="https://volzhsky.samregion.ru" target="_blank" class="text-white-50 text-decoration-none">Волжский район</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="small text-white-50 mb-0">{{ footer_text }}</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="{{ url_for('public.sitemap') }}" class="text-white-50 small text-decoration-none me-3">Карта сайта</a>
+                <a href="{{ url_for('admin.admin_login') }}" class="text-white-50 small text-decoration-none">
+                    <i class="bi bi-lock"></i> Вход для администратора
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Кнопка «Наверх» -->
+<a href="#page-top" class="btn btn-primary btn-back-to-top shadow" id="backToTop" title="Наверх">
+    <i class="bi bi-arrow-up"></i>
+</a>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

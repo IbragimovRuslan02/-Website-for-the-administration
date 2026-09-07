@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Карта сайта — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('public.index') }}">Главная</a></li>
+            <li class="breadcrumb-item active">Карта сайта</li>
+        </ol>
+    </nav>
+
+    <h1 class="mb-4"><i class="bi bi-map text-primary"></i> Карта сайта</h1>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <h4 class="h6 text-primary fw-bold"><i class="bi bi-house-door"></i> Главная</h4>
+            <ul class="list-unstyled ms-3">
+                <li><a href="{{ url_for('public.index') }}" class="text-decoration-none">Главная страница</a></li>
+            </ul>
+
+            <h4 class="h6 text-primary fw-bold mt-3"><i class="bi bi-info-circle"></i> Информация</h4>
+            <ul class="list-unstyled ms-3">
+                <li><a href="{{ url_for('public.about') }}" class="text-decoration-none">О поселении</a></li>
+                <li><a href="{{ url_for('public.administration') }}" class="text-decoration-none">Администрация</a></li>
+                <li><a href="{{ url_for('public.services') }}" class="text-decoration-none">Муниципальные услуги</a></li>
+                <li><a href="{{ url_for('public.contacts') }}" class="text-decoration-none">Контакты</a></li>
+            </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <h4 class="h6 text-primary fw-bold"><i class="bi bi-folder2-open"></i> Документы</h4>
+            <ul class="list-unstyled ms-3">
+                <li><a href="{{ url_for('public.documents') }}" class="text-decoration-none">Все документы</a></li>
+                {% for cat in categories %}
+                <li><a href="{{ url_for('public.documents', category=cat.id) }}" class="text-decoration-none">{{ cat.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <h4 class="h6 text-primary fw-bold"><i class="bi bi-newspaper"></i> Новости</h4>
+            <ul class="list-unstyled ms-3">
+                <li><a href="{{ url_for('public.news') }}" class="text-decoration-none">Все новости</a></li>
+            </ul>
+
+            <h4 class="h6 text-primary fw-bold mt-3"><i class="bi bi-chat-dots"></i> Обратная связь</h4>
+            <ul class="list-unstyled ms-3">
+                <li><a href="{{ url_for('public.feedback') }}" class="text-decoration-none">Обращения граждан</a></li>
+            </ul>
+
+            <h4 class="h6 text-primary fw-bold mt-3"><i class="bi bi-search"></i> Поиск</h4>
+            <ul class="list-unstyled ms-3">
+                <li><a href="{{ url_for('public.search') }}" class="text-decoration-none">Поиск по сайту</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

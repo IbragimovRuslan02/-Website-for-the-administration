@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Новости — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('public.index') }}">Главная</a></li>
+            <li class="breadcrumb-item active">Новости</li>
+        </ol>
+    </nav>
+
+    <h1 class="mb-4"><i class="bi bi-newspaper text-primary"></i> Новости</h1>
+
+    {% if news_list.items %}
+    <div class="row g-4">
+        {% for item in news_list.items %}
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm news-card">
+                <div class="row g-0">
+                    {% if item.image %}
+                    <div class="col-4">
+                        <img src="{{ url_for('admin.uploaded_image', filename=item.image) }}" 
+                             class="img-fluid rounded-start h-100" alt="{{ item.title }}"
+                             style="object-fit:cover;min-height:150px;">
+                    </div>
+                    <div class="col-8">
+                    {% else %}
+                    <div class="col-12">
+                    {% endif %}
+                        <div class="card-body">
+                            <span class="text-muted small">
+                                <i class="bi bi-calendar3"></i> {{ item.created_at.strftime('%d.%m.%Y') }}
+                            </span>
+                            <h5 class="card-title mt-1">
+                                <a href="{{ url_for('public.news_detail', news_id=item.id) }}" 
+                                   class="text-decoration-none text-dark">
+                                    {{ item.title }}
+                                </a>
+                            </h5>
+                            <p class="card-text text-muted small">
+                                {{ item.short_desc or item.content|striptags|truncate(120) }}
+                            </p>
+                            <a href="{{ url_for('public.news_detail', news_id=item.id) }}" class="btn btn-sm btn-outline-primary">
+                                Подробнее <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Пагинация -->
+    {% if news_list.pages > 1 %}
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if news_list.has_prev %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('public.news', page=news_list.prev_num) }}">&laquo;</a>
+            </li>
+            {% endif %}
+            {% for p in news_list.iter_pages() %}
+            <li class="page-item {% if p == news_list.page %}active{% endif %}">
+                <a class="page-link" href="{{ url_for('public.news', page=p) }}">{{ p }}</a>
+            </li>
+            {% endfor %}
+            {% if news_list.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('public.news', page=news_list.next_num) }}">&raquo;</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-newspaper display-1 text-muted"></i>
+        <p class="text-muted mt-3">Новостей пока нет</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

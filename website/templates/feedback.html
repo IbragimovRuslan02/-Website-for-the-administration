@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Обращения граждан — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('public.index') }}">Главная</a></li>
+            <li class="breadcrumb-item active">Обращения граждан</li>
+        </ol>
+    </nav>
+
+    <h1 class="mb-4"><i class="bi bi-chat-dots text-primary"></i> Обращения граждан</h1>
+
+    <div class="row">
+        <div class="col-lg-8">
+            {% if success %}
+            <div class="alert alert-success">
+                <h4 class="alert-heading"><i class="bi bi-check-circle"></i> Обращение отправлено!</h4>
+                <p>Ваше обращение успешно принято и зарегистрировано в системе. 
+                   Ответ будет направлен на указанный вами адрес электронной почты 
+                   в течение 30 календарных дней в соответствии с Федеральным законом №59-ФЗ.</p>
+                <hr>
+                <p class="mb-0">Регистрационный номер обращения будет отправлен на ваш email.</p>
+            </div>
+            {% endif %}
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-pencil-square"></i> Форма обращения</h5>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-muted small mb-3">
+                        Поля, отмеченные <span class="text-danger">*</span>, обязательны для заполнения.
+                        В соответствии с ФЗ №59-ФЗ ответ на обращение предоставляется в течение 30 дней.
+                    </p>
+
+                    <form method="POST" action="{{ url_for('public.feedback') }}" novalidate>
+                        {{ form.hidden_tag() }}
+
+                        <div class="mb-3">
+                            {{ form.full_name.label(class="form-label fw-bold") }}
+                            <span class="text-danger">*</span>
+                            {{ form.full_name(class="form-control" + (" is-invalid" if form.full_name.errors else ""), 
+                                              placeholder="Иванов Иван Иванович") }}
+                            {% for error in form.full_name.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                {{ form.email.label(class="form-label fw-bold") }}
+                                <span class="text-danger">*</span>
+                                {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""),
+                                              placeholder="example@mail.ru") }}
+                                {% for error in form.email.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                {{ form.phone.label(class="form-label") }}
+                                {{ form.phone(class="form-control", placeholder="+7 (___) ___-__-__") }}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.subject.label(class="form-label fw-bold") }}
+                            <span class="text-danger">*</span>
+                            {{ form.subject(class="form-control" + (" is-invalid" if form.subject.errors else ""),
+                                            placeholder="Тема обращения") }}
+                            {% for error in form.subject.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.message.label(class="form-label fw-bold") }}
+                            <span class="text-danger">*</span>
+                            {{ form.message(class="form-control" + (" is-invalid" if form.message.errors else ""),
+                                            rows=6, placeholder="Опишите суть обращения (минимум 20 символов)") }}
+                            {% for error in form.message.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            {{ form.consent(class="form-check-input" + (" is-invalid" if form.consent.errors else "")) }}
+                            {{ form.consent.label(class="form-check-label small") }}
+                            <span class="text-danger">*</span>
+                            {% for error in form.consent.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-send"></i> Отправить обращение
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card bg-light mb-3">
+                <div class="card-body">
+                    <h6 class="card-title"><i class="bi bi-info-circle text-primary"></i> Информация</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-2"><i class="bi bi-check2 text-success"></i> Ответ предоставляется в течение <strong>30 дней</strong></li>
+                        <li class="mb-2"><i class="bi bi-check2 text-success"></i> Бесплатно</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-success"></i> Ответ направляется на email</li>
+                        <li class="mb-2"><i class="bi bi-exclamation-triangle text-warning"></i> Ответственность за достоверность данных</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card border-primary">
+                <div class="card-body">
+                    <h6 class="card-title"><i class="bi bi-shield-check text-primary"></i> Правовые основания</h6>
+                    <p class="small text-muted mb-0">
+                        Обращения граждан рассматриваются в соответствии с 
+                        Федеральным законом от 02.05.2006 №59-ФЗ 
+                        «О порядке рассмотрения обращений граждан Российской Федерации».
+                        Персональные данные обрабатываются в соответствии с ФЗ №152-ФЗ.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h6 class="card-title"><i class="bi bi-clock"></i> Режим приёма</h6>
+                    <p class="small mb-1"><strong>Глава поселения:</strong></p>
+                    <p class="small text-muted">Среда: 9:00 — 12:00</p>
+                    <p class="small mb-1"><strong>Личный приём:</strong></p>
+                    <p class="small text-muted mb-0">Пн-Пт: 8:00 — 17:00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
