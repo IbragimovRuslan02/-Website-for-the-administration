@@ -1,0 +1,71 @@
+{% extends "admin/base.html" %}
+{% block title %}Обращения граждан{% endblock %}
+{% block page_header %}Обращения граждан{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="btn-group" role="group">
+        <a href="{{ url_for('admin.admin_feedback') }}" 
+           class="btn btn-sm {% if not status_filter %}btn-primary{% else %}btn-outline-primary{% endif %}">
+            Все
+        </a>
+        <a href="{{ url_for('admin.admin_feedback', status='new') }}" 
+           class="btn btn-sm {% if status_filter == 'new' %}btn-danger{% else %}btn-outline-danger{% endif %}">
+            Новые
+        </a>
+        <a href="{{ url_for('admin.admin_feedback', status='in_progress') }}" 
+           class="btn btn-sm {% if status_filter == 'in_progress' %}btn-warning{% else %}btn-outline-warning{% endif %}">
+            В работе
+        </a>
+        <a href="{{ url_for('admin.admin_feedback', status='done') }}" 
+           class="btn btn-sm {% if status_filter == 'done' %}btn-success{% else %}btn-outline-success{% endif %}">
+            Выполнено
+        </a>
+    </div>
+    <span class="text-muted">Всего: {{ feedback_list|length }}</span>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Дата</th>
+                    <th>ФИО</th>
+                    <th>Email</th>
+                    <th>Тема</th>
+                    <th>Статус</th>
+                    <th class="text-center">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fb in feedback_list %}
+                <tr>
+                    <td>{{ fb.id }}</td>
+                    <td class="small">{{ fb.created_at.strftime('%d.%m.%Y') }}</td>
+                    <td>{{ fb.full_name|truncate(20) }}</td>
+                    <td class="small">{{ fb.email }}</td>
+                    <td class="small">{{ fb.subject|truncate(30) }}</td>
+                    <td>
+                        {% if fb.status == 'new' %}
+                        <span class="badge bg-danger">Новое</span>
+                        {% elif fb.status == 'in_progress' %}
+                        <span class="badge bg-warning text-dark">В работе</span>
+                        {% else %}
+                        <span class="badge bg-success">Выполнено</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        <a href="{{ url_for('admin.admin_feedback_detail', fb_id=fb.id) }}" 
+                           class="btn btn-sm btn-outline-primary" title="Просмотр">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

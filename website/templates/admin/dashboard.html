@@ -1,0 +1,163 @@
+{% extends "admin/base.html" %}
+{% block title %}Дашборд{% endblock %}
+{% block page_header %}Панель управления{% endblock %}
+
+{% block admin_content %}
+<!-- Статистика -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card shadow-sm" style="border-left-color:#0d6efd;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-muted">Новости</h6>
+                        <h3 class="mb-0">{{ stats.news_count }}</h3>
+                    </div>
+                    <i class="bi bi-newspaper display-4 text-primary opacity-25"></i>
+                </div>
+                <a href="{{ url_for('admin.admin_news') }}" class="small text-decoration-none">Управление →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card shadow-sm" style="border-left-color:#198754;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-muted">Документы</h6>
+                        <h3 class="mb-0">{{ stats.documents_count }}</h3>
+                    </div>
+                    <i class="bi bi-file-earmark-text display-4 text-success opacity-25"></i>
+                </div>
+                <a href="{{ url_for('admin.admin_documents') }}" class="small text-decoration-none">Управление →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card shadow-sm" style="border-left-color:#dc3545;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-muted">Новые обращения</h6>
+                        <h3 class="mb-0">{{ stats.feedback_new }}</h3>
+                    </div>
+                    <i class="bi bi-chat-dots display-4 text-danger opacity-25"></i>
+                </div>
+                <a href="{{ url_for('admin.admin_feedback') }}" class="small text-decoration-none">Просмотр →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card stat-card shadow-sm" style="border-left-color:#ffc107;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-muted">Всего обращений</h6>
+                        <h3 class="mb-0">{{ stats.feedback_total }}</h3>
+                    </div>
+                    <i class="bi bi-envelope display-4 text-warning opacity-25"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm" style="border-left-color:#6f42c1;">
+            <div class="card-body">
+                <h6 class="text-muted">Страницы</h6>
+                <h3 class="mb-0">{{ stats.pages_count }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm" style="border-left-color:#0dcaf0;">
+            <div class="card-body">
+                <h6 class="text-muted">Сотрудники</h6>
+                <h3 class="mb-0">{{ stats.employees_count }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Последние обращения -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h6 class="mb-0"><i class="bi bi-chat-dots text-danger"></i> Новые обращения</h6>
+        <a href="{{ url_for('admin.admin_feedback') }}" class="btn btn-sm btn-outline-primary">Все обращения</a>
+    </div>
+    <div class="card-body p-0">
+        {% if recent_feedback %}
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Дата</th>
+                    <th>ФИО</th>
+                    <th>Тема</th>
+                    <th>Статус</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fb in recent_feedback %}
+                <tr>
+                    <td class="small">{{ fb.created_at.strftime('%d.%m.%Y') }}</td>
+                    <td>{{ fb.full_name }}</td>
+                    <td class="small">{{ fb.subject|truncate(40) }}</td>
+                    <td>
+                        {% if fb.status == 'new' %}
+                        <span class="badge bg-danger">Новое</span>
+                        {% elif fb.status == 'in_progress' %}
+                        <span class="badge bg-warning text-dark">В работе</span>
+                        {% else %}
+                        <span class="badge bg-success">Выполнено</span>
+                        {% endif %}
+                    </td>
+                    <td><a href="{{ url_for('admin.admin_feedback_detail', fb_id=fb.id) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted text-center py-3 mb-0">Нет новых обращений</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Последние новости -->
+<div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h6 class="mb-0"><i class="bi bi-newspaper text-primary"></i> Последние новости</h6>
+        <a href="{{ url_for('admin.admin_news') }}" class="btn btn-sm btn-outline-primary">Все новости</a>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Дата</th>
+                    <th>Заголовок</th>
+                    <th>Статус</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in recent_news %}
+                <tr>
+                    <td class="small">{{ item.created_at.strftime('%d.%m.%Y') }}</td>
+                    <td>{{ item.title|truncate(50) }}</td>
+                    <td>
+                        {% if item.is_active %}
+                        <span class="badge bg-success">Опубликовано</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Черновик</span>
+                        {% endif %}
+                    </td>
+                    <td><a href="{{ url_for('admin.admin_news_edit', news_id=item.id) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

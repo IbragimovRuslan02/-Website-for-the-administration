@@ -1,0 +1,41 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block page_header %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.title.label(class="form-label fw-bold") }}
+                {{ form.title(class="form-control form-control-lg") }}
+                {% for error in form.title.errors %}
+                <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            {% if page %}
+            <div class="mb-3">
+                <label class="form-label text-muted">URL (slug):</label>
+                <input type="text" class="form-control-plaintext text-muted" value="/{{ page.slug }}" readonly>
+            </div>
+            {% endif %}
+
+            <div class="mb-3">
+                {{ form.content.label(class="form-label fw-bold") }}
+                {{ form.content(class="form-control", rows=20, id="editor") }}
+            </div>
+
+            <hr>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg"></i> Сохранить
+                </button>
+                <a href="{{ url_for('admin.admin_pages') }}" class="btn btn-outline-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "admin/base.html" %}
+{% block title %}Категории{% endblock %}
+{% block page_header %}Управление категориями{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <span class="text-muted">Всего: {{ categories|length }}</span>
+    <a href="{{ url_for('admin.admin_categories_add') }}" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Добавить категорию
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Документов</th>
+                    <th class="text-center">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat in categories %}
+                <tr>
+                    <td>{{ cat.id }}</td>
+                    <td class="fw-bold">{{ cat.name }}</td>
+                    <td><span class="badge bg-secondary">{{ cat.documents.count() }}</span></td>
+                    <td class="text-center">
+                        <form method="POST" action="{{ url_for('admin.admin_categories_delete', cat_id=cat.id) }}" 
+                              class="d-inline" onsubmit="return confirm('Удалить категорию?')">
+                            <button class="btn btn-sm btn-outline-danger" title="Удалить">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% for sub in cat.children %}
+                <tr class="table-secondary">
+                    <td>{{ sub.id }}</td>
+                    <td class="ps-4">↳ {{ sub.name }}</td>
+                    <td><span class="badge bg-secondary">{{ sub.documents.count() }}</span></td>
+                    <td class="text-center">
+                        <form method="POST" action="{{ url_for('admin.admin_categories_delete', cat_id=sub.id) }}" 
+                              class="d-inline" onsubmit="return confirm('Удалить категорию?')">
+                            <button class="btn btn-sm btn-outline-danger" title="Удалить">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

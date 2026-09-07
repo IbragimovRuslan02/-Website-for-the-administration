@@ -1,0 +1,77 @@
+{% extends "admin/base.html" %}
+{% block title %}Обращение #{{ feedback.id }}{% endblock %}
+{% block page_header %}Обращение #{{ feedback.id }}{% endblock %}
+
+{% block admin_content %}
+<div class="row">
+    <div class="col-lg-7">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="bi bi-chat-left-text"></i> Текст обращения</h6>
+            </div>
+            <div class="card-body">
+                <h5>{{ feedback.subject }}</h5>
+                <p class="text-muted mb-3" style="white-space: pre-wrap;">{{ feedback.message }}</p>
+            </div>
+        </div>
+
+        <!-- Форма ответа -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="bi bi-reply"></i> Ответ на обращение</h6>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.status.label(class="form-label fw-bold") }}
+                        {{ form.status(class="form-select") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.answer.label(class="form-label fw-bold") }}
+                        {{ form.answer(class="form-control", rows=8) }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg"></i> Сохранить ответ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="bi bi-person"></i> Данные заявителя</h6>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm mb-0">
+                    <tr><td class="text-muted">ФИО:</td><td class="fw-bold">{{ feedback.full_name }}</td></tr>
+                    <tr><td class="text-muted">Email:</td><td>{{ feedback.email }}</td></tr>
+                    <tr><td class="text-muted">Телефон:</td><td>{{ feedback.phone or '—' }}</td></tr>
+                    <tr>
+                        <td class="text-muted">Статус:</td>
+                        <td>
+                            {% if feedback.status == 'new' %}
+                            <span class="badge bg-danger">Новое</span>
+                            {% elif feedback.status == 'in_progress' %}
+                            <span class="badge bg-warning text-dark">В работе</span>
+                            {% else %}
+                            <span class="badge bg-success">Выполнено</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr><td class="text-muted">Дата подачи:</td><td>{{ feedback.created_at.strftime('%d.%m.%Y %H:%M') }}</td></tr>
+                    {% if feedback.answered_at %}
+                    <tr><td class="text-muted">Дата ответа:</td><td>{{ feedback.answered_at.strftime('%d.%m.%Y %H:%M') }}</td></tr>
+                    {% endif %}
+                </table>
+            </div>
+        </div>
+
+        <a href="{{ url_for('admin.admin_feedback') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> Назад к списку
+        </a>
+    </div>
+</div>
+{% endblock %}

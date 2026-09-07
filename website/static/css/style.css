@@ -1,0 +1,356 @@
+/* ═══════════════════════════════════════════════════════
+   Информационная интернет-платформа
+   Администрация сельского поселения Дубовый Умёт
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── Общие стили ─── */
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --header-height: 60px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+}
+
+a {
+    color: var(--primary-color);
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #0a58ca;
+}
+
+/* ─── Верхняя полоса ─── */
+.top-bar {
+    font-size: 0.85rem;
+}
+
+.top-bar a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+}
+
+.top-bar a:hover {
+    color: #fff;
+}
+
+/* ─── Шапка ─── */
+.site-header {
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.logo-circle {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* ─── Навигация ─── */
+.navbar-dark .navbar-nav .nav-link {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.8rem;
+    font-weight: 500;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.navbar-dark .navbar-nav .nav-link.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* ─── Баннер главной ─── */
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a4fbd 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+}
+
+.hero-illustration {
+    position: relative;
+    z-index: 1;
+}
+
+/* ─── Быстрые ссылки ─── */
+.quick-link {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.quick-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.quick-link i {
+    transition: transform 0.2s;
+}
+
+.quick-link:hover i {
+    transform: scale(1.2);
+}
+
+/* ─── Карточки новостей ─── */
+.news-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+}
+
+.news-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* ─── Карточки сотрудников ─── */
+.employee-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.employee-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* ─── Контент страниц ─── */
+.page-content {
+    line-height: 1.8;
+}
+
+.page-content h2 {
+    color: var(--primary-color);
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.page-content h3 {
+    margin-top: 1.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.page-content ul, .page-content ol {
+    padding-left: 1.5rem;
+}
+
+.page-content li {
+    margin-bottom: 0.3rem;
+}
+
+/* ─── Подвал ─── */
+.site-footer a:hover {
+    color: #ffc107 !important;
+}
+
+/* ─── Кнопка «Наверх» ─── */
+.btn-back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.btn-back-to-top.show {
+    display: flex;
+    opacity: 1;
+}
+
+/* ─── Версия для слабовидящих ─── */
+body.vi-large {
+    font-size: 18px;
+}
+
+body.vi-large .card-title,
+body.vi-large h5 {
+    font-size: 1.3rem;
+}
+
+body.vi-xlarge {
+    font-size: 22px;
+}
+
+body.vi-xlarge .card-title,
+body.vi-xlarge h5 {
+    font-size: 1.5rem;
+}
+
+body.vi-contrast {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+body.vi-contrast .card,
+body.vi-contrast .table,
+body.vi-contrast .alert,
+body.vi-contrast .breadcrumb,
+body.vi-contrast nav,
+body.vi-contrast header,
+body.vi-contrast footer,
+body.vi-contrast .top-bar {
+    background: #000 !important;
+    color: #fff !important;
+    border-color: #fff !important;
+}
+
+body.vi-contrast a {
+    color: #ffff00 !important;
+}
+
+body.vi-contrast .text-muted {
+    color: #ccc !important;
+}
+
+body.vi-contrast .btn-outline-primary {
+    color: #fff !important;
+    border-color: #fff !important;
+}
+
+body.vi-dark {
+    background: #1a1a2e !important;
+    color: #e0e0e0 !important;
+}
+
+body.vi-dark .card,
+body.vi-dark .bg-light,
+body.vi-dark .bg-white {
+    background: #16213e !important;
+    color: #e0e0e0 !important;
+}
+
+body.vi-dark a {
+    color: #64b5f6 !important;
+}
+
+body.vi-dark .text-muted {
+    color: #999 !important;
+}
+
+body.vi-dark .table-light th {
+    background: #1a1a2e !important;
+    color: #e0e0e0 !important;
+}
+
+body.vi-dark header,
+body.vi-dark footer,
+body.vi-dark .top-bar {
+    background: #0f0f23 !important;
+}
+
+body.no-images img {
+    display: none !important;
+}
+
+body.no-images .card-img-top,
+body.no-images .hero-illustration {
+    display: none !important;
+}
+
+/* ─── Хлебные крошки ─── */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 1rem;
+}
+
+/* ─── Форма обратной связи ─── */
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* ─── Пагинация ─── */
+.pagination .page-link {
+    color: var(--primary-color);
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* ─── Адаптивность ─── */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+    
+    .hero-section .btn-group {
+        justify-content: center;
+    }
+
+    .site-header .btn {
+        width: 100%;
+    }
+
+    .btn-back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .table-responsive {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section h1 {
+        font-size: 1.5rem;
+    }
+
+    .quick-link .card-body {
+        padding: 1rem !important;
+    }
+
+    .quick-link .card-body i {
+        font-size: 2rem !important;
+    }
+}
+
+/* ─── Печать ─── */
+@media print {
+    .top-bar, nav, .site-header, footer, .btn-back-to-top,
+    .vi-panel, .breadcrumb, form, .btn {
+        display: none !important;
+    }
+
+    main {
+        padding: 0 !important;
+    }
+
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+}

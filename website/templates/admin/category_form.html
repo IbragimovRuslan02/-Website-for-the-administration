@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block page_header %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.name.label(class="form-label fw-bold") }}
+                {{ form.name(class="form-control form-control-lg") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.parent_id.label(class="form-label") }}
+                {{ form.parent_id(class="form-select") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.sort_order.label(class="form-label") }}
+                {{ form.sort_order(class="form-control", type="number") }}
+            </div>
+
+            <hr>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg"></i> Сохранить
+                </button>
+                <a href="{{ url_for('admin.admin_categories') }}" class="btn btn-outline-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

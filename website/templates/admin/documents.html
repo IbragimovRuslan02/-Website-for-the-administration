@@ -1,0 +1,64 @@
+{% extends "admin/base.html" %}
+{% block title %}Документы{% endblock %}
+{% block page_header %}Управление документами{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <span class="text-muted">Всего: {{ documents|length }}</span>
+    <a href="{{ url_for('admin.admin_documents_add') }}" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Загрузить документ
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Дата</th>
+                    <th>Название</th>
+                    <th>Категория</th>
+                    <th>Размер</th>
+                    <th>Статус</th>
+                    <th class="text-center">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doc in documents %}
+                <tr>
+                    <td>{{ doc.id }}</td>
+                    <td class="small">{{ doc.created_at.strftime('%d.%m.%Y') }}</td>
+                    <td>{{ doc.title|truncate(40) }}</td>
+                    <td class="small">{{ doc.category.name if doc.category else '—' }}</td>
+                    <td class="small">
+                        {% if doc.file_size > 0 %}
+                            {{ '%0.1f'|format(doc.file_size / 1024) }} КБ
+                        {% else %}—{% endif %}
+                    </td>
+                    <td>
+                        {% if doc.is_active %}
+                        <span class="badge bg-success">Опубликовано</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Скрыто</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        <a href="{{ url_for('public.download_document', doc_id=doc.id) }}" 
+                           class="btn btn-sm btn-outline-secondary" title="Скачать">
+                            <i class="bi bi-download"></i>
+                        </a>
+                        <form method="POST" action="{{ url_for('admin.admin_documents_delete', doc_id=doc.id) }}" 
+                              class="d-inline" onsubmit="return confirm('Удалить документ?')">
+                            <button class="btn btn-sm btn-outline-danger" title="Удалить">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "admin/base.html" %}
+{% block title %}Страницы{% endblock %}
+{% block page_header %}Управление страницами{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <span class="text-muted">Всего: {{ pages|length }}</span>
+    <a href="{{ url_for('admin.admin_pages_add') }}" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Создать страницу
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Slug</th>
+                    <th>Заголовок</th>
+                    <th>Обновлено</th>
+                    <th class="text-center">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for page in pages %}
+                <tr>
+                    <td>{{ page.id }}</td>
+                    <td><code>{{ page.slug }}</code></td>
+                    <td>{{ page.title }}</td>
+                    <td class="small">{{ page.updated_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                    <td class="text-center">
+                        <a href="{{ url_for('admin.admin_pages_edit', page_id=page.id) }}" 
+                           class="btn btn-sm btn-outline-primary" title="Редактировать">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

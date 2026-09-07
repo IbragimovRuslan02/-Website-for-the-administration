@@ -1,0 +1,44 @@
+{% extends "admin/base.html" %}
+{% block title %}Настройки{% endblock %}
+{% block page_header %}Настройки сайта{% endblock %}
+
+{% block admin_content %}
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.site_name.label(class="form-label fw-bold") }}
+                {{ form.site_name(class="form-control form-control-lg") }}
+            </div>
+
+            <div class="row">
+                <div class="mb-3 col-md-6">
+                    {{ form.phone.label(class="form-label fw-bold") }}
+                    {{ form.phone(class="form-control") }}
+                </div>
+                <div class="mb-3 col-md-6">
+                    {{ form.email.label(class="form-label fw-bold") }}
+                    {{ form.email(class="form-control") }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                {{ form.address.label(class="form-label fw-bold") }}
+                {{ form.address(class="form-control") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.footer_text.label(class="form-label fw-bold") }}
+                {{ form.footer_text(class="form-control", rows=3) }}
+            </div>
+
+            <hr>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-lg"></i> Сохранить настройки
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block page_header %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.title.label(class="form-label fw-bold") }}
+                {{ form.title(class="form-control form-control-lg") }}
+                {% for error in form.title.errors %}
+                <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                {{ form.short_desc.label(class="form-label fw-bold") }}
+                {{ form.short_desc(class="form-control", rows=2, placeholder="Краткое описание для анонса (необязательно)") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.content.label(class="form-label fw-bold") }}
+                {{ form.content(class="form-control", rows=15, id="editor") }}
+                {% for error in form.content.errors %}
+                <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="row">
+                <div class="mb-3 col-md-6">
+                    {{ form.image.label(class="form-label fw-bold") }}
+                    {{ form.image(class="form-control") }}
+                    <div class="form-text">Допустимые форматы: JPG, PNG, GIF, WebP. Макс. 5 МБ.</div>
+                    {% if news and news.image %}
+                    <div class="mt-2">
+                        <img src="{{ url_for('admin.uploaded_image', filename=news.image) }}" 
+                             alt="" style="max-height:100px;" class="rounded">
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="mb-3 col-md-6 d-flex align-items-center">
+                    <div class="form-check form-switch mt-3">
+                        {{ form.is_active(class="form-check-input") }}
+                        {{ form.is_active.label(class="form-check-label") }}
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg"></i> Сохранить
+                </button>
+                <a href="{{ url_for('admin.admin_news') }}" class="btn btn-outline-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
