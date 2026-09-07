@@ -9,6 +9,12 @@
 > **RU** — Официальный сайт администрации сельского поселения Дубовый Умёт (Волжский район, Самарская область).  
 > **EN** — Official website of the rural settlement administration of Dubovy Umyot (Volzhsky district, Samara region).
 
+<p align="center">
+  <a href="https://github.com/IbragimovRuslan02/-Website-for-the-administration/actions/workflows/ci.yml"><img src="https://github.com/IbragimovRuslan02/-Website-for-the-administration/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
+  <a href="https://github.com/IbragimovRuslan02/-Website-for-the-administration/releases"><img src="https://img.shields.io/github/v/release/IbragimovRuslan02/-Website-for-the-administration" alt="Latest Release"></a>
+  <a href="https://github.com/IbragimovRuslan02/-Website-for-the-administration/commits/main"><img src="https://img.shields.io/github/last-commit/IbragimovRuslan02/-Website-for-the-administration" alt="Last commit"></a>
+</p>
+
 Включает публичный сайт, админ-панель, модуль обращений граждан, новостную ленту, каталог документов и поиск.  
 **English version below** ⬇️
 
